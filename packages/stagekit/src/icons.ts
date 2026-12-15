@@ -1,7 +1,7 @@
 // StageKit: ícones de componentes de palco em vista de cima (planta).
 //
-// Fonte única dos desenhos. `scripts/build-stagekit.mjs` lê este arquivo e
-// gera `public/stagekit/stagekit.css` e um .svg por ícone.
+// Fonte única dos desenhos. `scripts/build.mjs` lê este arquivo e gera em
+// dist/ o CSS, um .svg por ícone, o JavaScript e os tipos.
 //
 // Convenções:
 // - viewBox 64x64, plateia para baixo: luz aponta para baixo, músico olha

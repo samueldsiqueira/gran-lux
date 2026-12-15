@@ -7,7 +7,8 @@
     "build": "next build --turbopack",
     "start": "next start",
     "lint": "eslint .",
-    "stagekit": "node scripts/build-stagekit.mjs",
+    "stagekit": "node packages/stagekit/scripts/build.mjs --copy-to public/stagekit",
+    "stagekit:test": "npm test --prefix packages/stagekit",
     "format": "prettier --write ."
   },
   "dependencies": {

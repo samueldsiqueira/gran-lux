@@ -5,6 +5,7 @@ import tsPlugin from '@typescript-eslint/eslint-plugin';
 import tsParser from '@typescript-eslint/parser';
 
 export default [
+  { ignores: ['.next/**', 'packages/*/dist/**'] },
   {
     files: ['**/*.ts', '**/*.tsx'],
     plugins: {

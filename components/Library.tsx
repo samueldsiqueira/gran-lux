@@ -1,7 +1,7 @@
 "use client";
 import React, { useState, useEffect } from 'react';
 import { FIXTURES, ICONS, stageIconKey, type Fixture } from "../app/fixtures";
-import { STAGE_ICON_CATEGORIES } from "../stagekit/icons";
+import { STAGE_ICON_CATEGORIES } from "../packages/stagekit/src/icons";
 
 const iconUrl = (key: string) =>
   `data:image/svg+xml;charset=utf-8,${encodeURIComponent(ICONS[key] ?? "")}`;

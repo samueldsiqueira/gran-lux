@@ -20,6 +20,10 @@
 # production
 /build
 
+# pacotes: saída de build e tarball do npm pack
+/packages/*/dist/
+*.tgz
+
 # misc
 .DS_Store
 *.pem

@@ -1,4 +1,4 @@
-import { STAGE_ICON_SVG, type StageIconCategory } from "../stagekit/icons";
+import { STAGE_ICON_SVG, type StageIconCategory } from "../packages/stagekit/src/icons";
 
 // Chaves antigas de ícone, gravadas em mapas JSON já salvos, apontando para
 // a chave equivalente na lib StageKit.

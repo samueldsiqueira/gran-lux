@@ -1,7 +1,7 @@
 import React from "react";
 import type { Metadata } from "next";
 import Link from "next/link";
-import { STAGE_ICONS, STAGE_ICON_CATEGORIES } from "../../stagekit/icons";
+import { STAGE_ICONS, STAGE_ICON_CATEGORIES } from "../../packages/stagekit/src/icons";
 
 export const metadata: Metadata = {
   title: "StageKit – componentes de palco",

@@ -1,0 +1,71 @@
+{
+  "name": "@gran-lux/stagekit",
+  "version": "1.0.0",
+  "description": "Componentes de palco em CSS e SVG, vista de cima: iluminação, estrutura e backline para mapas de palco e riders.",
+  "keywords": [
+    "stage plot",
+    "mapa de palco",
+    "rider",
+    "iluminação",
+    "lighting plot",
+    "icons",
+    "svg",
+    "css"
+  ],
+  "license": "UNLICENSED",
+  "type": "module",
+  "sideEffects": [
+    "*.css"
+  ],
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "style": "./dist/stagekit.css",
+  "exports": {
+    ".": {
+      "import": {
+        "types": "./dist/index.d.ts",
+        "default": "./dist/index.js"
+      },
+      "require": {
+        "types": "./dist/index.d.cts",
+        "default": "./dist/index.cjs"
+      }
+    },
+    "./react": {
+      "import": {
+        "types": "./dist/react.d.ts",
+        "default": "./dist/react.js"
+      },
+      "require": {
+        "types": "./dist/react.d.cts",
+        "default": "./dist/react.cjs"
+      }
+    },
+    "./stagekit.css": "./dist/stagekit.css",
+    "./stagekit.min.css": "./dist/stagekit.min.css",
+    "./css": "./dist/stagekit.css",
+    "./svg/*": "./dist/svg/*",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "README.md"
+  ],
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "test": "node scripts/build.mjs && node --test",
+    "prepack": "node scripts/build.mjs"
+  },
+  "peerDependencies": {
+    "react": ">=17"
+  },
+  "peerDependenciesMeta": {
+    "react": {
+      "optional": true
+    }
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
