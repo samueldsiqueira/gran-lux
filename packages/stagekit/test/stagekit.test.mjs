@@ -15,10 +15,13 @@ const require = createRequire(import.meta.url);
 // Catálogo público. Mudar esta lista é mudar a API da lib.
 const CATALOG = [
   "par-64", "par-led", "fresnel", "elipsoidal", "spot", "moving-head", "strobo",
-  "barra-led", "set-light", "ribalta",
+  "barra-led", "set-light", "ribalta", "pc", "canhao", "mini-brut", "laser", "ciclorama",
+  "moving-spot", "moving-wash", "moving-beam",
   "trelica", "tripe", "arara", "mesa-luz", "dimmer", "maquina-fumaca", "ponto-energia",
+  "talha", "caixa-sinal",
   "bateria", "guitarra", "baixo", "amplificador", "teclado", "microfone", "monitor",
-  "caixa-pa", "cabine-dj", "pulpito",
+  "caixa-pa", "cabine-dj", "pulpito", "line-array", "subwoofer", "in-ear", "direct-box",
+  "percussao", "musico",
 ];
 
 test("catálogo tem exatamente as chaves públicas", () => {

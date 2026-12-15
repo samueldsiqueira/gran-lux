@@ -1,6 +1,6 @@
 # StageKit
 
-Componentes de palco em CSS e SVG, desenhados em vista de cima para mapas de palco, plantas de luz e riders técnicos. 27 ícones: iluminação, estrutura e backline.
+Componentes de palco em CSS e SVG, desenhados em vista de cima para mapas de palco, plantas de luz e riders técnicos. 43 ícones: iluminação, estrutura e backline.
 
 - Um arquivo CSS, sem JavaScript obrigatório.
 - SVG puro em `viewBox` 64×64: nítido em qualquer zoom e em exportação.
@@ -113,6 +113,14 @@ Convenção: vista de cima, plateia para baixo. Luz aponta para baixo; equipamen
 | `sk-barra-led` | Barra LED |
 | `sk-set-light` | Set light |
 | `sk-ribalta` | Ribalta |
+| `sk-pc` | PC (plano-convexo) |
+| `sk-canhao` | Canhão seguidor |
+| `sk-mini-brut` | Mini brut |
+| `sk-laser` | Laser |
+| `sk-ciclorama` | Ciclorama |
+| `sk-moving-spot` | Moving spot |
+| `sk-moving-wash` | Moving wash |
+| `sk-moving-beam` | Moving beam |
 
 ### Estrutura e energia (`estrutura`)
 
@@ -125,6 +133,8 @@ Convenção: vista de cima, plateia para baixo. Luz aponta para baixo; equipamen
 | `sk-dimmer` | Dimmer pack |
 | `sk-maquina-fumaca` | Máquina de fumaça |
 | `sk-ponto-energia` | Ponto de energia |
+| `sk-talha` | Talha |
+| `sk-caixa-sinal` | Caixa de sinal (stage box) |
 
 ### Palco e som (`palco`)
 
@@ -140,6 +150,12 @@ Convenção: vista de cima, plateia para baixo. Luz aponta para baixo; equipamen
 | `sk-caixa-pa` | Caixa de PA |
 | `sk-cabine-dj` | Cabine de DJ |
 | `sk-pulpito` | Púlpito |
+| `sk-line-array` | Line array |
+| `sk-subwoofer` | Subwoofer |
+| `sk-in-ear` | In-ear (IEM) |
+| `sk-direct-box` | Direct box (DI) |
+| `sk-percussao` | Percussão |
+| `sk-musico` | Músico |
 
 ## Desenvolvimento
 

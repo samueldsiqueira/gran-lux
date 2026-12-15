@@ -148,6 +148,93 @@ const footlights = svg(
     path("M3 48H61", stroke(RED, 2.5)),
 );
 
+// PC (plano-convexo): corpo de fresnel, lente lisa e sem bandeiras.
+const planoConvex = svg(
+  rect(18, 10, 28, 28, 3, LIGHT) +
+    path("M23 15H41M23 19H41", stroke(RED, 1.2)) +
+    rect(20, 38, 24, 6, 1, LIGHT) +
+    path("M22 44Q32 57 42 44Z", paint(WHITE, RED, 1.5)) +
+    yoke(24, 12, 52),
+);
+
+// Canhão seguidor: tubo longo sobre pedestal, com alça de operação.
+const followSpot = svg(
+  path("M32 26L13 41M32 26L51 41", stroke(INK, 2.5)) +
+    dot(13, 41, 2.2, INK) +
+    dot(51, 41, 2.2, INK) +
+    path("M40 20H47V30H40", stroke(RED, 2)) +
+    rect(24, 4, 16, 42, 3, LIGHT) +
+    path("M24 11H40M24 15H40", stroke(RED, 1.2)) +
+    rect(21, 46, 22, 11, 2, LIGHT) +
+    path("M25 51.5H39", stroke(RED, 1.2)),
+);
+
+// Mini brut: caixa com quatro lâmpadas.
+const blinder = svg(
+  rect(27, 5, 10, 9, 2, paint(D, INK, 1.5)) +
+    rect(8, 12, 48, 40, 4, LIGHT) +
+    [
+      [21, 23],
+      [43, 23],
+      [21, 41],
+      [43, 41],
+    ]
+      .map(([x, y]) => circle(x, y, 7.5, paint(WHITE, RED, 1.5)) + dot(x, y, 2, RED))
+      .join(""),
+);
+
+const laser = svg(
+  path("M32 35V59M30 35L17 57M34 35L47 57", stroke(RED, 2)) +
+    rect(14, 7, 36, 26, 4, LIGHT) +
+    path("M19 13H33M19 17H29", stroke(RED, 1.2)) +
+    dot(43, 15, 2.4, RED) +
+    rect(25, 29, 14, 7, 1.5, paint(WHITE, RED, 1.5)),
+);
+
+// Ciclorama: calha larga e assimétrica com lâmpada linear.
+const cycLight = svg(
+  yoke(9, 16, 48) +
+    path("M12 13H52L60 47H4Z", LIGHT) +
+    rect(15, 20, 34, 8, 4, paint(WHITE, RED, 1.5)) +
+    path("M8 37H56M6.5 42H57.5", stroke(RED, 1.2)),
+);
+
+// Movings: mesma base e garfo, a lente diz qual é.
+const movingBase =
+  rect(11, 11, 42, 42, 7, LIGHT) +
+  rect(13, 20, 8, 24, 3, paint(D, INK, 1.5)) +
+  rect(43, 20, 8, 24, 3, paint(D, INK, 1.5)) +
+  circle(32, 32, 14, LIGHT);
+
+// Spot: lente média com anel de gobo.
+const movingSpot = svg(
+  movingBase +
+    circle(32, 32, 9, paint(WHITE, RED, 1.5)) +
+    circle(32, 32, 4.5, stroke(RED, 1.5)),
+);
+
+// Wash: lente grande coberta de LEDs.
+const movingWash = svg(
+  movingBase +
+    circle(32, 32, 11, paint(WHITE, RED, 1.5)) +
+    [
+      [32, 32],
+      [32, 25],
+      [32, 39],
+      [26, 28.5],
+      [38, 28.5],
+      [26, 35.5],
+      [38, 35.5],
+    ]
+      .map(([x, y]) => dot(x, y, 2, RED))
+      .join(""),
+);
+
+// Beam: lente pequena e cheia, facho fechado.
+const movingBeam = svg(
+  movingBase + circle(32, 32, 9.5, stroke(RED, 1.5)) + circle(32, 32, 5, paint(RED, RED, 1)),
+);
+
 // ---------- Estrutura ----------
 
 const truss = svg(
@@ -231,6 +318,24 @@ const dimmerPack = svg(
       .map((i) => circle(17.5 + i * 9.6, 46, 3.2, paint(WHITE, INK, 1.2)))
       .join("") +
     dot(17.5, 46, 1.2, RED),
+);
+
+// Talha: motor redondo visto de cima, com o ponto de içamento no centro.
+const hoist = svg(
+  circle(32, 32, 19, GEAR_M) +
+    path("M32 13V51M13 32H51", stroke(INK, 1.5)) +
+    circle(32, 32, 9, paint(L, INK, 1.5)) +
+    dot(32, 32, 3, RED),
+);
+
+// Caixa de sinal: stage box, sub-snake, splitter, nó de rede.
+const signalBox = svg(
+  path("M32 50V60", stroke(INK, 3)) +
+    rect(8, 14, 48, 36, 4, GEAR_M) +
+    [17, 27, 37, 47]
+      .flatMap((x) => [25, 39].map((y) => circle(x, y, 3.4, paint(WHITE, INK, 1.2))))
+      .join("") +
+    dot(17, 25, 1.4, RED),
 );
 
 // ---------- Palco e som (backline) ----------
@@ -351,6 +456,64 @@ const lectern = svg(
     circle(33, 9.5, 3.5, paint(RED, INK, 1.5)),
 );
 
+// Line array: caixa larga com as cornetas divididas e os pontos de içamento.
+const lineArray = svg(
+  rect(12, 9, 7, 8, 1.5, paint(D, INK, 1.5)) +
+    rect(45, 9, 7, 8, 1.5, paint(D, INK, 1.5)) +
+    path("M8 16H56L60 46H4Z", GEAR_M) +
+    path("M20 16L18.6 38M32 16V38M44 16L45.4 38", stroke(INK, 1.2)) +
+    path("M5 38H59L60 46H4Z", paint(D, INK, 1.5)) +
+    rect(27, 40.5, 10, 3, 1, paint(RED, RED, 0.5)),
+);
+
+const subwoofer = svg(
+  rect(8, 9, 48, 46, 4, GEAR_M) +
+    circle(32, 29, 15, paint(D, INK, 1.5)) +
+    circle(32, 29, 6.5, GEAR) +
+    dot(32, 29, 2.2, RED) +
+    rect(11, 48, 42, 4, 1.5, paint(D, INK, 1)),
+);
+
+// In-ear: bodypack com antena e o par de fones.
+const inEar = svg(
+  path("M26 27V12", stroke(INK, 2.5)) +
+    path("M38 27C38 18 42 17 42 12M38 27C39 14 50 19 50 9", stroke(INK, 1.5)) +
+    circle(42, 9.5, 3.2, paint(L, INK, 1.5)) +
+    circle(50.5, 6.5, 3.2, paint(L, INK, 1.5)) +
+    rect(20, 26, 24, 31, 4, GEAR_M) +
+    rect(25, 32, 14, 9, 1.5, paint(L, INK, 1.2)) +
+    dot(32, 49, 2.2, RED),
+);
+
+// Direct box: caixinha com entrada, saída e chave.
+const directBox = svg(
+  path("M32 16V5", stroke(INK, 3)) +
+    rect(11, 15, 42, 34, 4, GEAR_M) +
+    circle(22, 34, 5, paint(L, INK, 1.5)) +
+    dot(22, 34, 1.8, INK) +
+    circle(41, 34, 7.5, paint(L, INK, 1.5)) +
+    dot(38, 32, 1.4, INK) +
+    dot(44, 32, 1.4, INK) +
+    dot(41, 37.5, 1.4, INK) +
+    rect(17, 20, 10, 5, 2.5, paint(L, INK, 1.2)) +
+    dot(19.8, 22.5, 1.6, RED),
+);
+
+// Percussão: par de congas e um bongô, com o banco do músico atrás.
+const percussion = svg(
+  circle(32, 8, 5, paint(RED, INK, 1.5)) +
+    drum(21, 35, 13) +
+    drum(45, 29, 10.5) +
+    drum(46, 50, 6.5),
+);
+
+// Músico: ombros e cabeça vistos de cima, nariz para a plateia.
+const person = svg(
+  rect(9, 22, 46, 20, 10, GEAR_M) +
+    path("M28.5 40L32 47.5L35.5 40Z", paint(RED, RED, 1)) +
+    circle(32, 31, 10.5, GEAR),
+);
+
 export const STAGE_ICONS: StageIcon[] = [
   { key: "par-64", label: "PAR 64", category: "luz", svg: par64 },
   { key: "par-led", label: "PAR LED", category: "luz", svg: parLed },
@@ -362,6 +525,14 @@ export const STAGE_ICONS: StageIcon[] = [
   { key: "barra-led", label: "Barra LED", category: "luz", svg: ledBar },
   { key: "set-light", label: "Set light", category: "luz", svg: setLight },
   { key: "ribalta", label: "Ribalta", category: "luz", svg: footlights },
+  { key: "pc", label: "PC (plano-convexo)", category: "luz", svg: planoConvex },
+  { key: "canhao", label: "Canhão seguidor", category: "luz", svg: followSpot },
+  { key: "mini-brut", label: "Mini brut", category: "luz", svg: blinder },
+  { key: "laser", label: "Laser", category: "luz", svg: laser },
+  { key: "ciclorama", label: "Ciclorama", category: "luz", svg: cycLight },
+  { key: "moving-spot", label: "Moving spot", category: "luz", svg: movingSpot },
+  { key: "moving-wash", label: "Moving wash", category: "luz", svg: movingWash },
+  { key: "moving-beam", label: "Moving beam", category: "luz", svg: movingBeam },
   { key: "trelica", label: "Treliça / vara", category: "estrutura", svg: truss },
   { key: "tripe", label: "Tripé (pé de galinha)", category: "estrutura", svg: tripod },
   { key: "arara", label: "Arara (T-bar)", category: "estrutura", svg: tBar },
@@ -369,6 +540,8 @@ export const STAGE_ICONS: StageIcon[] = [
   { key: "dimmer", label: "Dimmer pack", category: "estrutura", svg: dimmerPack },
   { key: "maquina-fumaca", label: "Máquina de fumaça", category: "estrutura", svg: fogMachine },
   { key: "ponto-energia", label: "Ponto de energia", category: "estrutura", svg: powerPoint },
+  { key: "talha", label: "Talha", category: "estrutura", svg: hoist },
+  { key: "caixa-sinal", label: "Caixa de sinal (stage box)", category: "estrutura", svg: signalBox },
   { key: "bateria", label: "Bateria", category: "palco", svg: drumKit },
   { key: "guitarra", label: "Guitarra", category: "palco", svg: guitar },
   { key: "baixo", label: "Baixo", category: "palco", svg: bass },
@@ -379,6 +552,12 @@ export const STAGE_ICONS: StageIcon[] = [
   { key: "caixa-pa", label: "Caixa de PA", category: "palco", svg: paSpeaker },
   { key: "cabine-dj", label: "Cabine de DJ", category: "palco", svg: djBooth },
   { key: "pulpito", label: "Púlpito", category: "palco", svg: lectern },
+  { key: "line-array", label: "Line array", category: "palco", svg: lineArray },
+  { key: "subwoofer", label: "Subwoofer", category: "palco", svg: subwoofer },
+  { key: "in-ear", label: "In-ear (IEM)", category: "palco", svg: inEar },
+  { key: "direct-box", label: "Direct box (DI)", category: "palco", svg: directBox },
+  { key: "percussao", label: "Percussão", category: "palco", svg: percussion },
+  { key: "musico", label: "Músico", category: "palco", svg: person },
 ];
 
 export const STAGE_ICON_CATEGORIES: { key: StageIconCategory; label: string }[] = [
