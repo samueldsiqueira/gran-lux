@@ -1,5 +1,5 @@
 {
-  "name": "@gran-lux/stagekit",
+  "name": "stagekit-icons",
   "version": "1.0.0",
   "description": "Componentes de palco em CSS e SVG, vista de cima: iluminação, estrutura e backline para mapas de palco e riders.",
   "keywords": [
@@ -12,7 +12,14 @@
     "svg",
     "css"
   ],
-  "license": "UNLICENSED",
+  "license": "MIT",
+  "author": "Samuel D' Siqueira",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/samueldsiqueira/gran-lux.git",
+    "directory": "packages/stagekit"
+  },
+  "homepage": "https://gran-lux.vercel.app/componentes",
   "type": "module",
   "sideEffects": [
     "*.css"

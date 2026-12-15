@@ -11,7 +11,7 @@ Componentes de palco em CSS e SVG, desenhados em vista de cima para mapas de pal
 ## Instalação
 
 ```bash
-npm install @gran-lux/stagekit
+npm install stagekit-icons
 ```
 
 ## Uso
@@ -19,7 +19,7 @@ npm install @gran-lux/stagekit
 ### CSS
 
 ```html
-<link rel="stylesheet" href="node_modules/@gran-lux/stagekit/dist/stagekit.css">
+<link rel="stylesheet" href="node_modules/stagekit-icons/dist/stagekit.css">
 
 <i class="sk sk-bateria"></i>
 <i class="sk sk-lg sk-par-64" style="--sk-rotate: 90deg"></i>
@@ -29,7 +29,7 @@ npm install @gran-lux/stagekit
 Com bundler:
 
 ```js
-import "@gran-lux/stagekit/stagekit.css";
+import "stagekit-icons/stagekit.css";
 ```
 
 | Classe ou variável | Efeito |
@@ -55,7 +55,7 @@ Cores do número: `--sk-badge-bg` e `--sk-badge-fg`.
 ### JavaScript
 
 ```js
-import { STAGE_ICONS, stageIconDataUrl } from "@gran-lux/stagekit";
+import { STAGE_ICONS, stageIconDataUrl } from "stagekit-icons";
 
 // Desenhar em canvas
 const img = new Image();
@@ -82,8 +82,8 @@ Tipos TypeScript incluídos, com `StageIconKey` restrito às chaves do catálogo
 ### React
 
 ```jsx
-import "@gran-lux/stagekit/stagekit.css";
-import { StageIcon } from "@gran-lux/stagekit/react";
+import "stagekit-icons/stagekit.css";
+import { StageIcon } from "stagekit-icons/react";
 
 <StageIcon name="bateria" size={72} rotate={90} title="Bateria" />
 <StageIcon name="guitarra" silhouette style={{ color: "#e11d48" }} />
@@ -93,7 +93,7 @@ O componente não injeta CSS; carregue `stagekit.css` uma vez no app.
 
 ### Arquivos SVG
 
-Cada ícone também vem como arquivo: `@gran-lux/stagekit/svg/<chave>.svg`.
+Cada ícone também vem como arquivo: `stagekit-icons/svg/<chave>.svg`.
 
 ## Catálogo
 
