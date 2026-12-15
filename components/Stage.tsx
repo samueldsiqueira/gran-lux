@@ -245,18 +245,11 @@ const FixtureImage = ({
           <Rect
             width={50}
             height={50}
-            fill="red"
-            stroke="black"
+            cornerRadius={6}
+            fill="#e2e8f0"
+            stroke="#94a3b8"
             strokeWidth={1}
-          />
-        )}
-        {!imageLoaded && (
-          <Text
-            text="Error"
-            fontSize={10}
-            fill="white"
-            x={50 / 2 - 15}
-            y={50 / 2 - 5}
+            dash={[4, 3]}
           />
         )}
         
@@ -314,16 +307,21 @@ const Vara = ({ item, onDragEnd, onSelectItem, isSelected, onTransformEnd, shape
   const width = 7.72 * ppu;
   const height = 10;
 
+  // Treliça: dois tubos (banzos) com diagonais em zigue-zague entre eles.
+  const chord = 2.5;
+  const step = height;
+  const zigzag: number[] = [];
+  for (let x = 0, up = false; x <= width; x += step, up = !up) {
+    zigzag.push(x, up ? chord : height - chord);
+  }
+
   return (
-    <Rect
+    <Group
       ref={shapeRef}
       id={item.uid}
       name={item.id}
       x={item.x}
       y={item.y}
-      width={width}
-      height={height}
-      fill="black"
       draggable
       onDragStart={handleDragStart}
       onDragMove={handleDragMove}
@@ -337,14 +335,30 @@ const Vara = ({ item, onDragEnd, onSelectItem, isSelected, onTransformEnd, shape
         onSelectItem(item.uid);
       }}
       onTransformEnd={handleTransformEnd}
-      stroke={isSelected ? "#0ea5e9" : undefined}
-      strokeWidth={isSelected ? 5 : 0}
       rotation={item.rotation}
       scaleX={item.scaleX || 1}
       scaleY={item.scaleY || 1}
       offsetX={width / 2}
       offsetY={height / 2}
-    />
+    >
+      {/* Fundo: área de clique/drop, mesma dimensão usada no snap */}
+      <Rect
+        width={width}
+        height={height}
+        fill="#cbd5e1"
+        stroke={isSelected ? "#0ea5e9" : undefined}
+        strokeWidth={isSelected ? 5 : 0}
+      />
+      <Line points={zigzag} stroke="#475569" strokeWidth={1.5} listening={false} />
+      <Rect width={width} height={chord} fill="#111827" listening={false} />
+      <Rect
+        y={height - chord}
+        width={width}
+        height={chord}
+        fill="#111827"
+        listening={false}
+      />
+    </Group>
   );
 };
 

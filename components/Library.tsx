@@ -1,7 +1,6 @@
 "use client";
 import React, { useState, useEffect } from 'react';
 import { FIXTURES, ICONS } from "../app/fixtures";
-import Image from "next/image";
 
 interface Fixture {
   id: string;
@@ -11,6 +10,26 @@ interface Fixture {
   modes: string[];
   defaultMode: string;
 }
+
+const iconUrl = (key: string) => {
+  const source = ICONS[key as keyof typeof ICONS];
+  return source.startsWith("<svg")
+    ? `data:image/svg+xml;charset=utf-8,${encodeURIComponent(source)}`
+    : source;
+};
+
+// Ícones são SVG inline em data URL; next/image não agrega nada aqui.
+const FixtureIcon = ({ fixture, size }: { fixture: Fixture; size: number }) => (
+  // eslint-disable-next-line @next/next/no-img-element
+  <img
+    src={iconUrl(fixture.icon)}
+    width={size}
+    height={size}
+    alt={fixture.name}
+    draggable={false}
+    style={{ pointerEvents: "none", flexShrink: 0 }}
+  />
+);
 
 interface LibraryProps {
   onSizeChange: (size: number) => void;
@@ -121,12 +140,7 @@ export function Library({
     e.dataTransfer.setData("application/json", JSON.stringify(fixture));
 
     const img = new window.Image();
-    const iconSource = ICONS[fixture.icon as keyof typeof ICONS];
-    if (iconSource.startsWith("<svg")) {
-      img.src = `data:image/svg+xml;charset=utf-8,${encodeURIComponent(iconSource)}`;
-    } else {
-      img.src = iconSource; // Use the image path directly
-    }
+    img.src = iconUrl(fixture.icon);
     img.width = 50;
     img.height = 50;
     e.dataTransfer.setDragImage(img, 13, 13);
@@ -206,22 +220,7 @@ export function Library({
                         transition: 'opacity 0.2s'
                       }}
                     >
-                      {(() => {
-                        const iconSource = ICONS[fixture.icon as keyof typeof ICONS];
-                        if (iconSource.startsWith("<svg")) {
-                          return <div dangerouslySetInnerHTML={{ __html: iconSource }} style={{pointerEvents: 'none'}} />;
-                        } else {
-                          return (
-                            <Image
-                              src={iconSource}
-                              width="32"
-                              height="32"
-                              alt={fixture.name}
-                              style={{pointerEvents: 'none'}}
-                            />
-                          );
-                        }
-                      })()}
+                      <FixtureIcon fixture={fixture} size={40} />
                       <div className="fixture-info">
                         <div className="fixture-name">{fixture.name}</div>
                         <div className="fixture-meta">
@@ -284,21 +283,7 @@ export function Library({
               animation: 'pulse 0.5s ease-in-out infinite alternate',
             }}
           >
-            {(() => {
-              const iconSource = ICONS[draggingFixture.icon as keyof typeof ICONS];
-              if (iconSource.startsWith("<svg")) {
-                return <div dangerouslySetInnerHTML={{ __html: iconSource }} style={{width: '48px', height: '48px'}} />;
-              } else {
-                return (
-                  <Image
-                    src={iconSource}
-                    width="48"
-                    height="48"
-                    alt={draggingFixture.name}
-                  />
-                );
-              }
-            })()}
+            <FixtureIcon fixture={draggingFixture} size={48} />
             <div style={{
               fontSize: '10px',
               fontWeight: 600,
@@ -368,21 +353,7 @@ export function Library({
             draggable="true"
             onDragStart={(e) => handleDragStart(e, fixture)}
           >
-            {(() => {
-              const iconSource = ICONS[fixture.icon as keyof typeof ICONS];
-              if (iconSource.startsWith("<svg")) {
-                return <div dangerouslySetInnerHTML={{ __html: iconSource }} />;
-              } else {
-                return (
-                  <Image
-                    src={iconSource}
-                    width="26"
-                    height="26"
-                    alt={fixture.name}
-                  />
-                );
-              }
-            })()}
+            <FixtureIcon fixture={fixture} size={36} />
             <div>
               <div style={{ fontWeight: 600, fontSize: "12px" }}>
                 {fixture.name}
