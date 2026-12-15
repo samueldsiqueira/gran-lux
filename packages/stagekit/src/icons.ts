@@ -514,6 +514,253 @@ const person = svg(
     circle(32, 31, 10.5, GEAR),
 );
 
+// ---------- Instrumentos ----------
+
+const RED_PART = paint(RED, RED, 0.5);
+
+const acousticGuitar = svg(
+  path(
+    "M32 27C25 27 22 31 23 36C24 39 23 41 21 44C17 51 22 61 32 61C42 61 47 51 43 44C41 41 40 39 41 36C42 31 39 27 32 27Z",
+    GEAR,
+  ) +
+    path("M28.5 2H35.5L35 10H29Z", GEAR_M) +
+    rect(30, 9, 4, 27, 0.5, paint(D, INK, 1.5)) +
+    dot(32, 42, 4.8, INK) +
+    rect(26.5, 52, 11, 2.8, 1, RED_PART),
+);
+
+const cavaquinho = svg(
+  path(
+    "M32 33C26.5 33 24 36 24.7 40C25.2 42.5 24.2 44 23 47C20 54 24 60 32 60C40 60 44 54 41 47C39.8 44 38.8 42.5 39.3 40C40 36 37.5 33 32 33Z",
+    GEAR_M,
+  ) +
+    path("M28.5 10H35.5L35 17H29Z", GEAR) +
+    rect(30.2, 16, 3.6, 24, 0.5, paint(D, INK, 1.5)) +
+    dot(32, 45, 3.4, INK) +
+    rect(27.5, 53, 9, 2.6, 1, RED_PART),
+);
+
+// Família das cordas: mesma silhueta com cintura, variando altura e largura.
+const bowedBody = (top: number, bottom: number, half: number, fill: string) => {
+  const h = bottom - top;
+  const y = (k: number) => (top + h * k).toFixed(1);
+  const x = (k: number) => (32 + half * k).toFixed(1);
+  return (
+    path(
+      `M32 ${top}C${x(-1.05)} ${top} ${x(-1.05)} ${y(0.36)} ${x(-0.6)} ${y(0.42)}` +
+        `C${x(-0.45)} ${y(0.48)} ${x(-0.45)} ${y(0.53)} ${x(-0.62)} ${y(0.59)}` +
+        `C${x(-1.35)} ${y(0.68)} ${x(-1.2)} ${bottom} 32 ${bottom}` +
+        `C${x(1.2)} ${bottom} ${x(1.35)} ${y(0.68)} ${x(0.62)} ${y(0.59)}` +
+        `C${x(0.45)} ${y(0.53)} ${x(0.45)} ${y(0.48)} ${x(0.6)} ${y(0.42)}` +
+        `C${x(1.05)} ${y(0.36)} ${x(1.05)} ${top} 32 ${top}Z`,
+      paint(fill, INK),
+    ) +
+    path(`M${x(-0.5)} ${y(0.64)}V${y(0.78)}M${x(0.5)} ${y(0.64)}V${y(0.78)}`, stroke(INK, 1.4)) +
+    rect(29, top + h * 0.68, 6, 2.4, 0.8, RED_PART) +
+    rect(30.2, top + h * 0.8, 3.6, h * 0.14, 1, paint(INK, INK, 0.5))
+  );
+};
+
+const bow = (x: number, y1: number, y2: number) =>
+  path(`M${x} ${y1}V${y2}`, stroke(INK, 1.8)) +
+  path(`M${x + 2.5} ${y1 + 2}V${y2 - 3}`, stroke(D, 0.8)) +
+  rect(x - 1, y2 - 5, 4.5, 4, 1, RED_PART);
+
+const violin = svg(
+  bowedBody(26, 58, 13, L) +
+    rect(30.5, 9, 3, 28, 0.5, paint(D, INK, 1.2)) +
+    circle(32, 8, 2.8, GEAR_M) +
+    bow(51, 10, 56),
+);
+
+const cello = svg(
+  path("M32 55V62", stroke(INK, 2.2)) +
+    bowedBody(20, 56, 17, M) +
+    rect(30.2, 5, 3.6, 28, 0.5, paint(D, INK, 1.2)) +
+    circle(32, 5, 2.8, GEAR) +
+    bow(56, 14, 56),
+);
+
+const uprightBass = svg(
+  path("M32 57V63", stroke(INK, 2.5)) +
+    bowedBody(16, 58, 21, M) +
+    rect(29.8, 4, 4.4, 28, 0.5, paint(D, INK, 1.5)) +
+    path("M25 5H39M25 9H39", stroke(INK, 1.8)) +
+    circle(32, 4, 2.8, GEAR),
+);
+
+const harp = svg(
+  path("M14 56V9C24 7 27 20 37 18C44 16.5 48 11 55 14L23 58Z", paint(WHITE, INK, 3)) +
+    path("M20 13V56M26 18V51M32 20V44M38 19V36M44 17V27", stroke(D, 1.2)) +
+    rect(9, 54, 19, 6, 2, GEAR_M) +
+    circle(14, 8, 3.5, paint(RED, INK, 1.5)),
+);
+
+const pianoKeys = (x: number, y: number, w: number, h: number, whites: number) => {
+  const step = w / whites;
+  const blacks = Array.from({ length: whites - 1 }, (_, i) => i + 1).filter((i) => ![3, 0].includes(i % 7));
+  return (
+    rect(x, y, w, h, 1, paint(WHITE, INK, 1.2)) +
+    path(
+      Array.from({ length: whites - 1 }, (_, i) => `M${(x + step * (i + 1)).toFixed(1)} ${y}V${y + h}`).join(""),
+      stroke(INK, 0.7),
+    ) +
+    blacks
+      .map((i) => `<rect x="${(x + step * i - 1).toFixed(1)}" y="${y}" width="2" height="${h * 0.6}" fill="${INK}"/>`)
+      .join("")
+  );
+};
+
+const grandPiano = svg(
+  rect(23, 1.5, 18, 7, 2.5, GEAR) +
+    path("M7 12H57V31C57 42 45 40 41 48C38 56 32 62 21 62C11 62 7 56 7 48Z", GEAR_M) +
+    pianoKeys(10.5, 14.5, 43, 9, 14) +
+    path("M13 29H51C51 37 40 36 36 45C33 52 29 56 21 56C15 56 13 53 13 47Z", paint(L, INK, 1.2)) +
+    path("M18 31V51M23 31V53M28 31V48M33 31V42", stroke(D, 1)) +
+    dot(49, 27, 1.8, RED),
+);
+
+const uprightPiano = svg(
+  rect(23, 5, 18, 8, 2.5, GEAR) +
+    rect(4, 18, 56, 31, 3, GEAR_M) +
+    pianoKeys(8, 20, 48, 10, 15) +
+    rect(23, 33, 18, 4, 1, RED_PART) +
+    rect(4, 41, 56, 8, 2, paint(D, INK, 1.5)),
+);
+
+const accordion = svg(
+  rect(18, 16, 28, 32, 1, paint(WHITE, INK, 1.5)) +
+    path("M23 16V48M28 16V48M33 16V48M38 16V48M42 16V48", stroke(INK, 1.5)) +
+    rect(4, 12, 16, 40, 4, GEAR_M) +
+    rect(7, 16, 8, 32, 1, paint(WHITE, INK, 1)) +
+    path("M7 20H15M7 24H15M7 28H15M7 32H15M7 36H15M7 40H15M7 44H15", stroke(INK, 0.8)) +
+    rect(44, 12, 16, 40, 4, GEAR_M) +
+    [19, 25.5, 32, 38.5, 45]
+      .flatMap((y) => [49, 55].map((x) => dot(x, y, 1.6, INK)))
+      .join("") +
+    dot(52, 15.8, 1.6, RED),
+);
+
+// Tubo: traço grafite largo com um claro por dentro.
+const tube = (d: string, width: number, fill: string) =>
+  path(d, stroke(INK, width)) + path(d, stroke(fill, width - 3.5));
+
+const saxophone = svg(
+  tube("M19 10H25Q31 10 31 17V43Q31 54 40.5 54Q50 54 50 44V36", 9.5, M) +
+    path("M44.5 37L40 24H60L55.5 37Z", GEAR_M) +
+    rect(10, 7, 10, 6, 2, paint(RED, INK, 1.2)) +
+    [20, 27, 34, 41].map((y) => circle(31, y, 2.6, paint(WHITE, INK, 1.2))).join(""),
+);
+
+const trumpet = svg(
+  rect(23, 15, 18, 24, 8, stroke(INK, 3)) +
+    path("M32 7V42", stroke(INK, 4)) +
+    path("M29.5 39Q29 51 17 59H47Q35 51 34.5 39Z", GEAR_M) +
+    [20, 27, 34].map((y) => circle(32, y, 3.2, paint(WHITE, INK, 1.5))).join("") +
+    rect(29, 2.5, 6, 6, 1.5, paint(RED, INK, 1.2)),
+);
+
+const trombone = svg(
+  path("M18 18V54Q18 60 23 60Q28 60 28 54V14Q28 6 35 6Q42 6 42 14V42", stroke(INK, 3)) +
+    path("M15.5 30H30.5", stroke(D, 2.5)) +
+    path("M40 38Q39.5 50 29.5 58H54.5Q44.5 50 44 38Z", GEAR_M) +
+    rect(15, 11, 6, 8, 1.5, paint(RED, INK, 1.2)),
+);
+
+const flute = svg(
+  tube("M12 54L52 10", 8, L) +
+    path("M42.5 14.8L47.2 19.1", stroke(INK, 1.5)) +
+    dot(48, 14.4, 2, RED) +
+    [0, 1, 2, 3, 4, 5].map((i) => dot(37 - i * 4, 26.5 + i * 4.4, 1.6, INK)).join(""),
+);
+
+const clarinet = svg(
+  path("M28 46H36L42 60H22Z", GEAR_M) +
+    rect(28.5, 12, 7, 36, 1, paint(D, INK, 1.5)) +
+    path("M30.5 2.5H33.5L35.5 13H28.5Z", paint(RED, INK, 1.2)) +
+    [18, 24, 30, 36, 42].map((y) => dot(32, y, 1.7, WHITE)).join("") +
+    path("M27 22H29M35 28H38M27 34H29M35 40H38", stroke(INK, 1.8)),
+);
+
+const cajon = svg(
+  rect(13, 8, 38, 48, 3, GEAR_M) +
+    rect(17, 12, 30, 40, 1.5, paint(L, INK, 1.2)) +
+    dot(32, 24, 6.5, INK) +
+    [
+      [20, 15],
+      [44, 15],
+      [20, 49],
+      [44, 49],
+    ]
+      .map(([x, y]) => dot(x, y, 1.3, D))
+      .join("") +
+    rect(26, 42, 12, 3, 1, RED_PART),
+);
+
+const ring = (n: number, r: number, draw: (x: number, y: number) => string) =>
+  Array.from({ length: n }, (_, i) => {
+    const a = (i * 2 * Math.PI) / n - Math.PI / 2;
+    return draw(Number((32 + r * Math.cos(a)).toFixed(1)), Number((32 + r * Math.sin(a)).toFixed(1)));
+  }).join("");
+
+const tambourine = svg(
+  circle(32, 32, 24, GEAR_M) +
+    circle(32, 32, 17, paint(WHITE, INK, 1.5)) +
+    ring(6, 20.5, (x, y) => circle(x, y, 4, paint(L, INK, 1.5)) + dot(x, y, 1, INK)) +
+    dot(32, 32, 3, RED),
+);
+
+const surdo = svg(
+  ring(8, 24, (x, y) => circle(x, y, 2.6, paint(D, INK, 1.2))) +
+    circle(32, 32, 23, GEAR_M) +
+    circle(32, 32, 19, paint(WHITE, INK, 1.5)) +
+    path("M33 33L55 57", stroke(INK, 3)) +
+    circle(32, 32, 5.5, paint(RED, INK, 1.5)),
+);
+
+const triangle = svg(
+  path("M32 12V4", stroke(RED, 2)) +
+    path("M44 51H11L32 13L50 45", stroke(INK, 4)) +
+    path("M22 41L54 27", stroke(D, 3)),
+);
+
+const eDrumPad = (cx: number, cy: number, r: number) =>
+  circle(cx, cy, r, GEAR_D) + circle(cx, cy, r - 3, stroke(M, 1.2));
+
+const electronicDrums = svg(
+  path("M10 46V32L22 22H42L54 32V46", stroke(INK, 3)) +
+    circle(32, 7, 4.5, paint(RED, INK, 1.5)) +
+    eDrumPad(11, 30, 8) +
+    eDrumPad(23, 20, 6.5) +
+    eDrumPad(41, 20, 6.5) +
+    eDrumPad(53, 30, 8) +
+    eDrumPad(17, 47, 7) +
+    rect(26, 40, 12, 17, 3, GEAR_D) +
+    path("M29 45H35M29 49H35", stroke(M, 1.2)) +
+    rect(42, 42, 16, 12, 2, GEAR_M) +
+    rect(45, 45, 7, 5, 1, paint(WHITE, INK, 1)) +
+    dot(55, 47.5, 1.4, RED),
+);
+
+const marimba = svg(
+  path("M3 24L61 29M3 48L61 43", stroke(INK, 2.5)) +
+    [0, 1, 2, 3, 4, 5, 6, 7, 8]
+      .map((i) => rect(4.5 + i * 6.3, 17 + i * 1.3, 4.8, 38 - i * 2.6, 1, paint(i % 2 ? M : L, INK, 1.3)))
+      .join("") +
+    path("M20 3L26 14M44 3L38 14", stroke(INK, 2)) +
+    circle(26.5, 15, 3, paint(RED, INK, 1)) +
+    circle(37.5, 15, 3, paint(RED, INK, 1)),
+);
+
+const musicStand = svg(
+  path("M32 40V52M32 52L20 60M32 52L44 60M32 52V61", stroke(INK, 2.5)) +
+    rect(7, 12, 50, 30, 3, GEAR_D) +
+    rect(11, 15, 20, 22, 1, paint(WHITE, INK, 1)) +
+    rect(33, 15, 20, 22, 1, paint(WHITE, INK, 1)) +
+    path("M14 20H28M14 25H28M14 30H28M36 20H50M36 25H50M36 30H46", stroke(D, 1.2)) +
+    rect(28, 37.5, 8, 3, 1, RED_PART),
+);
+
 export const STAGE_ICONS: StageIcon[] = [
   { key: "par-64", label: "PAR 64", category: "luz", svg: par64 },
   { key: "par-led", label: "PAR LED", category: "luz", svg: parLed },
@@ -558,6 +805,27 @@ export const STAGE_ICONS: StageIcon[] = [
   { key: "direct-box", label: "Direct box (DI)", category: "palco", svg: directBox },
   { key: "percussao", label: "Percussão", category: "palco", svg: percussion },
   { key: "musico", label: "Músico", category: "palco", svg: person },
+  { key: "violao", label: "Violão", category: "palco", svg: acousticGuitar },
+  { key: "cavaquinho", label: "Cavaquinho", category: "palco", svg: cavaquinho },
+  { key: "violino", label: "Violino", category: "palco", svg: violin },
+  { key: "violoncelo", label: "Violoncelo", category: "palco", svg: cello },
+  { key: "contrabaixo", label: "Contrabaixo acústico", category: "palco", svg: uprightBass },
+  { key: "harpa", label: "Harpa", category: "palco", svg: harp },
+  { key: "piano-cauda", label: "Piano de cauda", category: "palco", svg: grandPiano },
+  { key: "piano-armario", label: "Piano de armário", category: "palco", svg: uprightPiano },
+  { key: "acordeon", label: "Acordeon (sanfona)", category: "palco", svg: accordion },
+  { key: "saxofone", label: "Saxofone", category: "palco", svg: saxophone },
+  { key: "trompete", label: "Trompete", category: "palco", svg: trumpet },
+  { key: "trombone", label: "Trombone", category: "palco", svg: trombone },
+  { key: "flauta", label: "Flauta", category: "palco", svg: flute },
+  { key: "clarinete", label: "Clarinete", category: "palco", svg: clarinet },
+  { key: "cajon", label: "Cajón", category: "palco", svg: cajon },
+  { key: "pandeiro", label: "Pandeiro", category: "palco", svg: tambourine },
+  { key: "surdo", label: "Surdo", category: "palco", svg: surdo },
+  { key: "triangulo", label: "Triângulo", category: "palco", svg: triangle },
+  { key: "bateria-eletronica", label: "Bateria eletrônica", category: "palco", svg: electronicDrums },
+  { key: "marimba", label: "Marimba / xilofone", category: "palco", svg: marimba },
+  { key: "estante-partitura", label: "Estante de partitura", category: "palco", svg: musicStand },
 ];
 
 export const STAGE_ICON_CATEGORIES: { key: StageIconCategory; label: string }[] = [

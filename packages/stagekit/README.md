@@ -1,6 +1,6 @@
 # StageKit
 
-Componentes de palco em CSS e SVG, desenhados em vista de cima para mapas de palco, plantas de luz e riders técnicos. 43 ícones: iluminação, estrutura e backline.
+Componentes de palco em CSS e SVG, desenhados em vista de cima para mapas de palco, plantas de luz e riders técnicos. 64 ícones: iluminação, estrutura e backline.
 
 - Um arquivo CSS, sem JavaScript obrigatório.
 - SVG puro em `viewBox` 64×64: nítido em qualquer zoom e em exportação.
@@ -156,6 +156,27 @@ Convenção: vista de cima, plateia para baixo. Luz aponta para baixo; equipamen
 | `sk-direct-box` | Direct box (DI) |
 | `sk-percussao` | Percussão |
 | `sk-musico` | Músico |
+| `sk-violao` | Violão |
+| `sk-cavaquinho` | Cavaquinho |
+| `sk-violino` | Violino |
+| `sk-violoncelo` | Violoncelo |
+| `sk-contrabaixo` | Contrabaixo acústico |
+| `sk-harpa` | Harpa |
+| `sk-piano-cauda` | Piano de cauda |
+| `sk-piano-armario` | Piano de armário |
+| `sk-acordeon` | Acordeon (sanfona) |
+| `sk-saxofone` | Saxofone |
+| `sk-trompete` | Trompete |
+| `sk-trombone` | Trombone |
+| `sk-flauta` | Flauta |
+| `sk-clarinete` | Clarinete |
+| `sk-cajon` | Cajón |
+| `sk-pandeiro` | Pandeiro |
+| `sk-surdo` | Surdo |
+| `sk-triangulo` | Triângulo |
+| `sk-bateria-eletronica` | Bateria eletrônica |
+| `sk-marimba` | Marimba / xilofone |
+| `sk-estante-partitura` | Estante de partitura |
 
 ## Desenvolvimento
 
