@@ -2,6 +2,7 @@ import React from 'react';
 import type { Metadata, Viewport } from "next";
 import Script from "next/script";
 import "./globals.css";
+import "../public/stagekit/stagekit.css";
 import AuthProvider from "@/components/AuthProvider";
 import { GeistSans } from 'geist/font/sans';
 import { GeistMono } from 'geist/font/mono';

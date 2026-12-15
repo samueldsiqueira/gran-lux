@@ -6,7 +6,7 @@ import { Library } from '../components/Library';
 import Properties from '../components/Properties';
 import dynamic from 'next/dynamic';
 import { useState, useRef, useEffect, useCallback } from 'react';
-import { ICONS } from '../app/fixtures';
+import { ICONS, isDmxItem } from '../app/fixtures';
 import { Item } from '../app/types';
 import Konva from 'konva';
 
@@ -549,7 +549,7 @@ export default function Home() {
   const handleAutoPatch = () => {
     const nextAddr = new Map<number, number>();
     const newItems = items.map((item) => {
-      if (item.id === 'vara') return item;
+      if (!isDmxItem(item)) return item;
 
       const u = item.universe || 1;
       if (!nextAddr.has(u)) nextAddr.set(u, 1);
@@ -594,7 +594,7 @@ export default function Home() {
   const handleExportCSV = () => {
     const header = ['Nº', 'ID', 'Tipo', 'Modo', 'Universe', 'Endereço', 'Canais', 'Potência(W)', 'X', 'Y', 'Rot'];
     const rows = items
-      .filter((i) => i.id !== 'vara')
+      .filter(isDmxItem)
       .map((i) =>
         [
           i.markerNumber ?? i.number,
@@ -741,7 +741,7 @@ export default function Home() {
     const win = window.open('', '_blank');
     if (!win) return;
     const eq = equipmentSummary();
-    const patch = [...items.filter((i) => i.id !== 'vara')].sort((a, b) => (a.number || 0) - (b.number || 0));
+    const patch = [...items.filter(isDmxItem)].sort((a, b) => (a.number || 0) - (b.number || 0));
     const style = '<style>body{font-family:system-ui;padding:24px;color:#111} h1{font-size:22px;margin:0 0 8px} h2{font-size:18px;margin:16px 0 8px} table{border-collapse:collapse;width:100%} th,td{border:1px solid #ddd;padding:6px 8px;font-size:12px} th{background:#f3f4f6;text-align:left} img{max-width:100%}</style>';
     const eqRows = eq.map((e) => `<tr><td>${e.name}</td><td>${e.qty}</td><td>${e.power} W</td></tr>`).join('');
     const patchRows = patch
@@ -789,7 +789,7 @@ export default function Home() {
   const totalPower = () => items.filter((i) => i.id !== 'vara').reduce((s, i) => s + (i.powerW || 0), 0);
 
   const universosList = () =>
-    Array.from(new Set(items.filter((i) => i.id !== 'vara').map((i) => i.universe)))
+    Array.from(new Set(items.filter(isDmxItem).map((i) => i.universe)))
       .sort((a, b) => a - b)
       .join(', ');
 

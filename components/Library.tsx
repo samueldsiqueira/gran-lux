@@ -1,35 +1,28 @@
 "use client";
 import React, { useState, useEffect } from 'react';
-import { FIXTURES, ICONS } from "../app/fixtures";
+import { FIXTURES, ICONS, stageIconKey, type Fixture } from "../app/fixtures";
+import { STAGE_ICON_CATEGORIES } from "../stagekit/icons";
 
-interface Fixture {
-  id: string;
-  name: string;
-  powerW: number;
-  icon: string;
-  modes: string[];
-  defaultMode: string;
-}
+const iconUrl = (key: string) =>
+  `data:image/svg+xml;charset=utf-8,${encodeURIComponent(ICONS[key] ?? "")}`;
 
-const iconUrl = (key: string) => {
-  const source = ICONS[key as keyof typeof ICONS];
-  return source.startsWith("<svg")
-    ? `data:image/svg+xml;charset=utf-8,${encodeURIComponent(source)}`
-    : source;
-};
-
-// Ícones são SVG inline em data URL; next/image não agrega nada aqui.
+// Ícone via lib CSS StageKit (classes .sk-*, em public/stagekit/stagekit.css).
 const FixtureIcon = ({ fixture, size }: { fixture: Fixture; size: number }) => (
-  // eslint-disable-next-line @next/next/no-img-element
-  <img
-    src={iconUrl(fixture.icon)}
-    width={size}
-    height={size}
-    alt={fixture.name}
-    draggable={false}
-    style={{ pointerEvents: "none", flexShrink: 0 }}
+  <i
+    className={`sk sk-${stageIconKey(fixture.icon)}`}
+    role="img"
+    aria-label={fixture.name}
+    style={{ "--sk-size": `${size}px`, pointerEvents: "none" } as React.CSSProperties}
   />
 );
+
+const fixtureMeta = (fixture: Fixture) => {
+  if (fixture.id === "vara") return "estrutura para pendurar";
+  if (fixture.category === "luz") {
+    return `${fixture.defaultMode} • ${fixture.powerW || 0}W`;
+  }
+  return fixture.powerW ? `${fixture.powerW}W` : "sem consumo";
+};
 
 interface LibraryProps {
   onSizeChange: (size: number) => void;
@@ -224,9 +217,7 @@ export function Library({
                       <div className="fixture-info">
                         <div className="fixture-name">{fixture.name}</div>
                         <div className="fixture-meta">
-                          {fixture.id === "vara"
-                            ? "estrutura para pendurar"
-                            : `${fixture.defaultMode} • ${fixture.powerW || 0}W`}
+                          {fixtureMeta(fixture)}
                           </div>
                       </div>
                     </div>
@@ -343,30 +334,36 @@ export function Library({
           </div>
         ))}
       </div>
-      <div className="title">Itens</div>
-      <div className="list">
-        {FIXTURES.map((fixture) => (
-          <div
-            key={fixture.id}
-            className="item"
-            onClick={() => onAddItem(fixture, selectedGroup)}
-            draggable="true"
-            onDragStart={(e) => handleDragStart(e, fixture)}
-          >
-            <FixtureIcon fixture={fixture} size={36} />
-            <div>
-              <div style={{ fontWeight: 600, fontSize: "12px" }}>
-                {fixture.name}
-              </div>
-              <div className="muted" style={{ fontSize: "11px" }}>
-                {fixture.id === "vara"
-                  ? "estrutura para pendurar"
-                  : `${fixture.defaultMode} • ${fixture.powerW || 0}W`}
-              </div>
-            </div>
+      {STAGE_ICON_CATEGORIES.map((category) => (
+        <React.Fragment key={category.key}>
+          <div className="title" style={{ marginTop: "12px" }}>
+            {category.label}
           </div>
-        ))}
-      </div>
+          <div className="list">
+            {FIXTURES.filter((fixture) => fixture.category === category.key).map(
+              (fixture) => (
+                <div
+                  key={fixture.id}
+                  className="item"
+                  onClick={() => onAddItem(fixture, selectedGroup)}
+                  draggable="true"
+                  onDragStart={(e) => handleDragStart(e, fixture)}
+                >
+                  <FixtureIcon fixture={fixture} size={36} />
+                  <div>
+                    <div style={{ fontWeight: 600, fontSize: "12px" }}>
+                      {fixture.name}
+                    </div>
+                    <div className="muted" style={{ fontSize: "11px" }}>
+                      {fixtureMeta(fixture)}
+                    </div>
+                  </div>
+                </div>
+              ),
+            )}
+          </div>
+        </React.Fragment>
+      ))}
     </div>
   );
 }
