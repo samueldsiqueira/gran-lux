@@ -761,6 +761,176 @@ const musicStand = svg(
     rect(28, 37.5, 8, 3, 1, RED_PART),
 );
 
+// ---------- Orquestra ----------
+
+const viola = svg(
+  bowedBody(24, 58, 14.5, M) +
+    rect(30.4, 8, 3.2, 28, 0.5, paint(D, INK, 1.2)) +
+    circle(32, 7, 2.8, GEAR) +
+    bow(54, 10, 56),
+);
+
+// Palheta dupla: oboé e corne inglês têm o vermelho fino no topo.
+const oboe = svg(
+  path("M29 12H35L36.5 50H27.5Z", paint(D, INK, 1.5)) +
+    path("M27.5 49H36.5L39 59H25Z", GEAR_M) +
+    path("M31 2H33L33.8 12H30.2Z", paint(RED, INK, 1)) +
+    [18, 24, 30, 36, 42].map((y) => dot(32, y, 1.6, WHITE)).join("") +
+    path("M27.5 21H29.5M34.5 27H37M27.5 33H29.5M34.5 39H37", stroke(INK, 1.5)),
+);
+
+// Corne inglês: campana em pera e tudel curvo.
+const englishHorn = svg(
+  rect(28.5, 14, 7, 34, 1, paint(D, INK, 1.5)) +
+    circle(32, 53, 7.5, GEAR_M) +
+    circle(32, 53, 3, paint(D, INK, 1)) +
+    path("M32 14V10Q32 5 38 4", stroke(INK, 2)) +
+    path("M38 2.5L44 3.5L43.5 5.5L37.5 5Z", paint(RED, INK, 1)) +
+    [20, 26, 32, 38, 44].map((y) => dot(32, y, 1.6, WHITE)).join(""),
+);
+
+// Fagote: tubo duplo com a bota embaixo e o tudel saindo de lado.
+const bassoon = svg(
+  rect(25, 4, 14, 46, 3, GEAR_M) +
+    path("M32 4V50", stroke(INK, 1.2)) +
+    rect(23, 46, 18, 14, 4, GEAR_D) +
+    path("M25 34Q14 34 12 24", stroke(INK, 2.2)) +
+    circle(11.5, 21.5, 2.6, paint(RED, INK, 1)) +
+    [12, 20, 28, 40].map((y) => dot(28.5, y, 1.5, INK)).join("") +
+    [16, 24, 36].map((y) => dot(35.5, y, 1.5, INK)).join(""),
+);
+
+// Contrafagote: três tubos dobrados numa base, campana no alto.
+const contrabassoon = svg(
+  rect(13, 8, 12, 46, 3, GEAR_M) +
+    rect(29, 12, 10, 42, 3, GEAR_M) +
+    rect(43, 16, 10, 38, 3, GEAR_M) +
+    path("M13 50H53V58Q53 61 50 61H16Q13 61 13 58Z", GEAR_D) +
+    circle(19, 8, 6, GEAR) +
+    circle(19, 8, 2.5, paint(D, INK, 1)) +
+    path("M48 16Q48 6 56 5", stroke(INK, 2.2)) +
+    circle(57.5, 5, 2.4, paint(RED, INK, 1)),
+);
+
+const piccolo = svg(
+  tube("M18 46L46 18", 6.5, L) +
+    path("M38.5 20.8L42.2 24.5", stroke(INK, 1.3)) +
+    dot(43, 20, 1.7, RED) +
+    [0, 1, 2, 3, 4].map((i) => dot(34 - i * 3.2, 30 + i * 3.2, 1.3, INK)).join(""),
+);
+
+// Clarone: corpo escuro, pescoço curvo em cima e campana virada embaixo.
+const bassClarinet = svg(
+  tube("M32 14V44Q32 54 42 54", 10, D) +
+    circle(44, 52, 9, GEAR_M) +
+    circle(44, 52, 4.5, paint(D, INK, 1.2)) +
+    path("M32 14Q32 5 24 5", stroke(INK, 2.5)) +
+    rect(16, 2.5, 8, 5, 1.5, paint(RED, INK, 1.2)) +
+    [20, 27, 34, 41].map((y) => circle(32, y, 2.2, paint(WHITE, INK, 1))).join(""),
+);
+
+// Trompa: espiral de tubo com a campana larga.
+const frenchHorn = svg(
+  circle(28, 30, 18, stroke(INK, 3.5)) +
+    circle(28, 30, 12, stroke(D, 2.5)) +
+    circle(46, 46, 14, GEAR_M) +
+    circle(46, 46, 7, paint(D, INK, 1.2)) +
+    [22, 28, 34].map((x) => circle(x, 30, 2.8, paint(WHITE, INK, 1.2))).join("") +
+    path("M10 30Q4 30 4 20", stroke(INK, 2)) +
+    rect(1.5, 13, 5, 6, 1.5, paint(RED, INK, 1.2)),
+);
+
+// Tuba: campana virada para cima, pistos embaixo.
+const tuba = svg(
+  rect(16, 46, 32, 12, 3, GEAR_D) +
+    circle(32, 27, 22, GEAR_M) +
+    circle(32, 27, 15, paint(L, INK, 1.5)) +
+    circle(32, 27, 6, paint(D, INK, 1.5)) +
+    [24, 32, 40].map((x) => circle(x, 52, 2.6, paint(WHITE, INK, 1.2))).join("") +
+    rect(50, 49, 6, 6, 1.5, paint(RED, INK, 1.2)),
+);
+
+const kettle = (cx: number, cy: number, r: number) =>
+  circle(cx, cy, r, GEAR_M) + circle(cx, cy, r - 3, paint(WHITE, INK, 1.2)) + dot(cx, cy, 1.4, D);
+
+// Tímpanos: quatro caldeirões em arco na frente do músico.
+const timpani = svg(
+  circle(32, 8, 5, paint(RED, INK, 1.5)) +
+    kettle(11, 26, 9.5) +
+    kettle(24, 45, 11) +
+    kettle(46, 44, 10.5) +
+    kettle(55, 24, 8),
+);
+
+// Bumbo sinfônico: tambor deitado no suporte, as duas peles nas laterais.
+const concertBassDrum = svg(
+  path("M6 58L14 50M58 58L50 50", stroke(INK, 2.5)) +
+    rect(14, 16, 36, 32, 2, GEAR_M) +
+    path("M14 24H50M14 40H50", stroke(D, 1.2)) +
+    rect(10, 12, 6, 40, 3, paint(WHITE, INK, 1.5)) +
+    rect(48, 12, 6, 40, 3, paint(WHITE, INK, 1.5)) +
+    path("M32 60L43 41", stroke(INK, 2)) +
+    circle(44.5, 38.5, 3.5, paint(RED, INK, 1.2)),
+);
+
+const crashCymbals = svg(
+  cymbal(23, 27, 16) + dot(23, 27, 2.6, RED) + cymbal(42, 39, 16) + dot(42, 39, 2.6, RED),
+);
+
+// Caixa clara: tambor no tripé, com as baquetas cruzadas.
+const snareDrum = svg(
+  path("M32 32L10 58M32 32L54 58M32 32V3", stroke(INK, 2.5)) +
+    circle(32, 32, 19, GEAR_M) +
+    circle(32, 32, 15.5, paint(WHITE, INK, 1.2)) +
+    ring(8, 17.2, (x, y) => dot(x, y, 1.3, INK)) +
+    path("M18 20L36 38M46 20L28 38", stroke(D, 2)) +
+    dot(36, 38, 1.8, RED) +
+    dot(28, 38, 1.8, RED),
+);
+
+// Glockenspiel: estojo com duas fileiras de lâminas, como um teclado.
+const glockenspiel = svg(
+  rect(4, 12, 56, 40, 3, GEAR_D) +
+    Array.from({ length: 10 }, (_, i) => rect(7 + i * 5.1, 30, 4, 18 - i * 0.8, 0.8, paint(L, INK, 1))).join("") +
+    [0, 1, 3, 4, 5, 7, 8]
+      .map((i) => rect(9.5 + i * 5.1, 15, 4, 12 - i * 0.5, 0.8, paint(M, INK, 1)))
+      .join("") +
+    path("M18 62L24 54M46 62L40 54", stroke(INK, 1.8)) +
+    circle(24.5, 53, 2.6, paint(RED, INK, 1)) +
+    circle(39.5, 53, 2.6, paint(RED, INK, 1)),
+);
+
+// Vibrafone: lâminas de metal em duas fileiras e o motor dos ressonadores.
+const vibraphone = svg(
+  path("M3 14L61 18M3 54L61 50", stroke(INK, 2.5)) +
+    Array.from({ length: 9 }, (_, i) => rect(5 + i * 6.3, 33, 4.6, 19 - i * 1.2, 1, paint(M, INK, 1.2))).join("") +
+    [0, 1, 3, 4, 5, 7]
+      .map((i) => rect(8 + i * 6.3, 16 + i * 0.4, 4.6, 14 - i * 0.8, 1, paint(L, INK, 1.2)))
+      .join("") +
+    rect(52, 55, 8, 5, 1.5, paint(RED, INK, 1)),
+);
+
+// Sinos tubulares: armação com os tubos vistos de topo, em duas fileiras.
+const tubularBells = svg(
+  rect(5, 10, 54, 44, 3, stroke(INK, 2.5)) +
+    path("M5 54L2 61M59 54L62 61", stroke(INK, 2.5)) +
+    Array.from({ length: 8 }, (_, i) => circle(10 + i * 6.3, 40, 2.8, paint(L, INK, 1.2))).join("") +
+    [0, 1, 3, 4, 5].map((i) => circle(13 + i * 6.3, 22, 2.8, paint(M, INK, 1.2))).join("") +
+    path("M44 62L50 52", stroke(INK, 2)) +
+    rect(47, 47, 9, 5, 1.5, paint(RED, INK, 1.2)),
+);
+
+// Celesta: móvel claro e menor que o piano de armário, com dois pedais.
+const celesta = svg(
+  rect(24, 6, 16, 8, 2.5, GEAR_M) +
+    rect(6, 18, 52, 30, 4, GEAR) +
+    pianoKeys(10, 20, 44, 10, 12) +
+    rect(26, 34, 12, 3, 1, RED_PART) +
+    rect(6, 40, 52, 8, 2, paint(M, INK, 1.5)) +
+    rect(27, 50, 4, 6, 1, GEAR_D) +
+    rect(33, 50, 4, 6, 1, GEAR_D),
+);
+
 export const STAGE_ICONS: StageIcon[] = [
   { key: "par-64", label: "PAR 64", category: "luz", svg: par64 },
   { key: "par-led", label: "PAR LED", category: "luz", svg: parLed },
@@ -826,6 +996,23 @@ export const STAGE_ICONS: StageIcon[] = [
   { key: "bateria-eletronica", label: "Bateria eletrônica", category: "palco", svg: electronicDrums },
   { key: "marimba", label: "Marimba / xilofone", category: "palco", svg: marimba },
   { key: "estante-partitura", label: "Estante de partitura", category: "palco", svg: musicStand },
+  { key: "viola", label: "Viola (de arco)", category: "palco", svg: viola },
+  { key: "oboe", label: "Oboé", category: "palco", svg: oboe },
+  { key: "corne-ingles", label: "Corne inglês", category: "palco", svg: englishHorn },
+  { key: "fagote", label: "Fagote", category: "palco", svg: bassoon },
+  { key: "contrafagote", label: "Contrafagote", category: "palco", svg: contrabassoon },
+  { key: "flautim", label: "Flautim (piccolo)", category: "palco", svg: piccolo },
+  { key: "clarone", label: "Clarone (clarinete baixo)", category: "palco", svg: bassClarinet },
+  { key: "trompa", label: "Trompa", category: "palco", svg: frenchHorn },
+  { key: "tuba", label: "Tuba", category: "palco", svg: tuba },
+  { key: "timpanos", label: "Tímpanos", category: "palco", svg: timpani },
+  { key: "bumbo-sinfonico", label: "Bumbo sinfônico", category: "palco", svg: concertBassDrum },
+  { key: "pratos", label: "Pratos a dois", category: "palco", svg: crashCymbals },
+  { key: "caixa-clara", label: "Caixa clara", category: "palco", svg: snareDrum },
+  { key: "glockenspiel", label: "Glockenspiel", category: "palco", svg: glockenspiel },
+  { key: "vibrafone", label: "Vibrafone", category: "palco", svg: vibraphone },
+  { key: "sinos-tubulares", label: "Sinos tubulares", category: "palco", svg: tubularBells },
+  { key: "celesta", label: "Celesta", category: "palco", svg: celesta },
 ];
 
 export const STAGE_ICON_CATEGORIES: { key: StageIconCategory; label: string }[] = [

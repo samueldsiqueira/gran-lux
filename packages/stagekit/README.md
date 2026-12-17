@@ -1,6 +1,6 @@
 # StageKit
 
-Componentes de palco em CSS e SVG, desenhados em vista de cima para mapas de palco, plantas de luz e riders técnicos. 64 ícones: iluminação, estrutura e backline.
+Componentes de palco em CSS e SVG, desenhados em vista de cima para mapas de palco, plantas de luz e riders técnicos. 81 ícones: iluminação, estrutura, backline e instrumentos de orquestra.
 
 - Um arquivo CSS, sem JavaScript obrigatório.
 - SVG puro em `viewBox` 64×64: nítido em qualquer zoom e em exportação.
@@ -177,6 +177,23 @@ Convenção: vista de cima, plateia para baixo. Luz aponta para baixo; equipamen
 | `sk-bateria-eletronica` | Bateria eletrônica |
 | `sk-marimba` | Marimba / xilofone |
 | `sk-estante-partitura` | Estante de partitura |
+| `sk-viola` | Viola (de arco) |
+| `sk-oboe` | Oboé |
+| `sk-corne-ingles` | Corne inglês |
+| `sk-fagote` | Fagote |
+| `sk-contrafagote` | Contrafagote |
+| `sk-flautim` | Flautim (piccolo) |
+| `sk-clarone` | Clarone (clarinete baixo) |
+| `sk-trompa` | Trompa |
+| `sk-tuba` | Tuba |
+| `sk-timpanos` | Tímpanos |
+| `sk-bumbo-sinfonico` | Bumbo sinfônico |
+| `sk-pratos` | Pratos a dois |
+| `sk-caixa-clara` | Caixa clara |
+| `sk-glockenspiel` | Glockenspiel |
+| `sk-vibrafone` | Vibrafone |
+| `sk-sinos-tubulares` | Sinos tubulares |
+| `sk-celesta` | Celesta |
 
 ## Desenvolvimento
 

@@ -26,6 +26,9 @@ const CATALOG = [
   "piano-cauda", "piano-armario", "acordeon", "saxofone", "trompete", "trombone",
   "flauta", "clarinete", "cajon", "pandeiro", "surdo", "triangulo",
   "bateria-eletronica", "marimba", "estante-partitura",
+  "viola", "oboe", "corne-ingles", "fagote", "contrafagote", "flautim", "clarone",
+  "trompa", "tuba", "timpanos", "bumbo-sinfonico", "pratos", "caixa-clara",
+  "glockenspiel", "vibrafone", "sinos-tubulares", "celesta",
 ];
 
 test("catálogo tem exatamente as chaves públicas", () => {
